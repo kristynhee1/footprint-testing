@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brick Atlas</title>
+  <meta name="description" content="Turn your travel photos into a little brick-built world.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='85' font-size='85'>🌍</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <canvas id="world" aria-label="3D brick globe"></canvas>
+
+  <header>
+    <button id="brand" type="button">
+      <span class="mark"><small id="brand-small"></small><span id="brand-name"></span></span>
+      <span id="tagline" class="tagline"></span>
+    </button>
+    <nav>
+      <label class="btn primary file"><span data-i18n="addPhotos"></span><input id="add-input" type="file" accept="image/*,.heic,.heif" multiple></label>
+      <button id="btn-places" class="icon" type="button" data-i18n-label="myPlaces">
+        <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      </button>
+      <button id="btn-backup" class="icon" type="button" data-i18n-label="backup">
+        <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+      </button>
+      <button id="btn-lang" class="icon lang" type="button" data-i18n="language"></button>
+    </nav>
+  </header>
+
+  <div id="places-menu" class="menu" hidden></div>
+  <div id="backup-menu" class="menu" hidden>
+    <button id="export" type="button" data-i18n="export"></button>
+    <label class="file"><span data-i18n="import"></span><input id="import" type="file" accept=".json,application/json"></label>
+    <button id="clear-sample" type="button" data-i18n="clearSample"></button>
+    <p data-i18n="privacy"></p>
+  </div>
+
+  <section id="empty" class="sheet" hidden>
+    <h2 data-i18n="emptyTitle"></h2>
+    <p data-i18n="emptyText"></p>
+    <div class="row">
+      <button id="empty-search" class="btn primary" type="button" data-i18n="search"></button>
+      <button id="empty-sample" class="btn" type="button" data-i18n="sample"></button>
+    </div>
+    <p class="fine" data-i18n="privacy"></p>
+  </section>
+  <p id="hint" data-i18n="drag" hidden></p>
+
+  <aside id="panel" class="sheet" hidden>
+    <div class="bar">
+      <span class="eyebrow"><span id="panel-brand"></span> ATLAS</span>
+      <button id="panel-close" class="close" type="button" data-i18n-label="close">×</button>
+    </div>
+    <div class="scroll">
+      <div class="title">
+        <h2 id="panel-title"></h2>
+        <p class="coords"><i></i><span id="panel-coords"></span> · <span id="panel-country"></span></p>
+      </div>
+      <div class="body">
+        <label class="eyebrow" for="note" data-i18n="note"></label>
+        <textarea id="note" rows="2" data-i18n-ph="noteHint"></textarea>
+        <div class="album-head"><span class="eyebrow" data-i18n="album"></span><span id="panel-count" class="pill"></span></div>
+        <label class="drop file">
+          <strong>＋ <span data-i18n="upload"></span></strong><small data-i18n="uploadHint"></small>
+          <input id="panel-input" type="file" accept="image/*,.heic,.heif" multiple>
+        </label>
+        <div id="grid"></div>
+        <button id="remove-place" class="link" type="button" data-i18n="removePlace"></button>
+      </div>
+    </div>
+  </aside>
+
+  <dialog id="lightbox" class="sheet">
+    <div class="bar"><span id="lb-title" class="eyebrow"></span><button id="lb-close" class="close" type="button" data-i18n-label="close">×</button></div>
+    <div class="stage"><img id="lb-image" alt=""></div>
+    <div class="controls">
+      <button id="lb-prev" class="round" type="button" data-i18n-label="prev">←</button>
+      <div class="caption">
+        <input id="lb-caption" type="text" maxlength="280" data-i18n-ph="caption">
+        <small id="lb-name"></small>
+      </div>
+      <button id="lb-next" class="round" type="button" data-i18n-label="next">→</button>
+    </div>
+    <button id="lb-remove" class="btn" type="button" data-i18n="removePhoto"></button>
+  </dialog>
+
+  <dialog id="review" class="sheet">
+    <div class="bar"><span class="eyebrow" data-i18n="review"></span><button class="close" type="button" data-close data-i18n-label="close">×</button></div>
+    <p data-i18n="reviewText"></p>
+    <ul id="review-list"></ul>
+    <button id="review-save" class="btn primary wide" type="button" data-i18n="save"></button>
+  </dialog>
+
+  <dialog id="search" class="sheet">
+    <div class="bar"><span class="eyebrow" data-i18n="searchTitle"></span><button class="close" type="button" data-close data-i18n-label="close">×</button></div>
+    <input id="search-input" type="search" autocomplete="off" data-i18n-ph="searchHint">
+    <ul id="search-results"></ul>
+  </dialog>
+
+  <button id="add-here" class="btn primary" type="button" hidden></button>
+  <div id="tooltip" hidden></div>
+  <div id="toast" role="status" popover="manual" hidden></div>
+  <footer>Not affiliated with the LEGO Group · Map: Natural Earth · Cities: GeoNames (CC BY 4.0)</footer>
+</body>
+</html>
